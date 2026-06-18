@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flam · Bhanu Kumar — Proof of Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:    #06060a;
+  --bg2:   #0b0b11;
+  --bg3:   #10101a;
+  --bg4:   #161622;
+  --bg5:   #1c1c2c;
+  --bdr:   rgba(255,255,255,0.06);
+  --bmd:   rgba(255,255,255,0.12);
+  --t1:    #f0eef8;
+  --t2:    #8a879e;
+  --t3:    #3e3d52;
+  --pk:    #ff2d78;
+  --pk2:   #ff6fa3;
+  --pkdim: rgba(255,45,120,0.10);
+  --pkglo: rgba(255,45,120,0.22);
+  --cy:    #00cff4;
+  --cy2:   #6ee7f7;
+  --cydim: rgba(0,207,244,0.10);
+  --cglo:  rgba(0,207,244,0.20);
+  --grad:  linear-gradient(135deg, #ff2d78 0%, #b040ff 50%, #00cff4 100%);
+  --grads: linear-gradient(90deg, #ff2d78 0%, #b040ff 50%, #00cff4 100%);
+  --vio:   #b040ff;
+  --viodim: rgba(176,64,255,0.10);
+}
+
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{
+  background:var(--bg);color:var(--t1);
+  font-family:'DM Sans',system-ui,sans-serif;font-size:16px;
+  line-height:1.75;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* READING BAR */
+#rbar{position:fixed;top:0;left:0;height:2px;background:var(--grads);z-index:999;width:0;transition:width .1s linear}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(6,6,10,0.88);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border-bottom:1px solid var(--bdr);padding:0 5vw;
+}
+.nav-i{
+  max-width:1160px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:58px;gap:16px;
+}
+.nav-logo{
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;
+  color:var(--t2);letter-spacing:.04em;white-space:nowrap;flex-shrink:0;
+}
+.nav-logo .hi{
+  background:var(--grads);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-weight:500;
+}
+.nav-links{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto}
+.nl{
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:500;
+  padding:5px 13px;border-radius:100px;border:1px solid transparent;
+  color:var(--t2);background:transparent;text-decoration:none;
+  transition:all .13s;white-space:nowrap;letter-spacing:.03em;
+}
+.nl:hover{border-color:var(--bdr);color:var(--t1)}
+.nav-cta{
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:600;
+  padding:5px 16px;border-radius:100px;border:1px solid rgba(255,45,120,0.35);
+  color:var(--pk2);background:var(--pkdim);text-decoration:none;
+  transition:all .13s;white-space:nowrap;letter-spacing:.03em;flex-shrink:0;
+}
+.nav-cta:hover{background:rgba(255,45,120,0.18);border-color:rgba(255,45,120,0.5)}
+.nav-mob{display:none;background:transparent;border:none;cursor:pointer;padding:4px;flex-shrink:0}
+.hbg span{display:block;width:18px;height:1.5px;background:var(--t2);border-radius:2px;transition:all .2s;margin:4px 0}
+.mob-menu{display:none;background:var(--bg2);border-bottom:1px solid var(--bdr);padding:12px 5vw}
+.mob-menu .nl{display:block;padding:10px 12px;border-radius:8px;font-size:13px}
+.mob-menu .nav-cta{display:inline-block;margin-top:8px;font-size:12px}
+@media(max-width:740px){
+  .nav-links{display:none}
+  .nav-cta.desk{display:none}
+  .nav-mob{display:flex;align-items:center}
+  .mob-menu.open{display:block}
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;gap:0;
+  padding:0 5vw;max-width:1280px;margin:0 auto;
+  position:relative;
+}
+@media(max-width:880px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding:72px 5vw 56px}
+}
+.hero-left{
+  padding:80px 48px 80px 0;
+  display:flex;flex-direction:column;justify-content:center;
+}
+@media(max-width:880px){.hero-left{padding:0 0 40px}}
+.hero-eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--t3);
+  margin-bottom:28px;display:flex;align-items:center;gap:10px;
+}
+.hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--t3)}
+.hero-title{
+  font-family:'Syne',sans-serif;font-size:clamp(34px,4.2vw,62px);font-weight:800;
+  line-height:1.07;letter-spacing:-0.02em;
+  margin-bottom:24px;
+}
+.hero-title .shimmer{
+  background:var(--grad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  background-size:200% 200%;animation:hshift 5s ease infinite;
+}
+@keyframes hshift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.hero-sub{
+  font-size:clamp(14px,1.3vw,16px);color:var(--t2);
+  line-height:1.72;margin-bottom:40px;font-weight:400;max-width:420px;
+}
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:28px;
+}
+.hstat{border-left:2px solid var(--bdr);padding-left:14px}
+.hstat-val{
+  font-family:'Syne',sans-serif;font-size:20px;font-weight:700;
+  color:var(--t1);line-height:1;
+}
+.hstat-val .unit{font-size:13px;font-weight:500;color:var(--t2);margin-left:2px}
+.hstat-lbl{font-size:11px;color:var(--t3);margin-top:4px;font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
+
+/* HERO BG GLOW */
+.hero-glow{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  background:radial-gradient(ellipse at 75% 40%, rgba(176,64,255,0.06) 0%, rgba(255,45,120,0.04) 40%, transparent 65%);
+  pointer-events:none;z-index:-1;
+}
+
+/* ---- FLAM BEFORE/AFTER SLIDER ---- */
+.hero-right{
+  display:flex;align-items:center;justify-content:center;
+  padding:80px 0 80px 24px;
+}
+@media(max-width:880px){.hero-right{padding:0;width:100%;margin-bottom:0}}
+
+/* Phone frame */
+.phone-frame{
+  position:relative;
+  width:240px;
+  background:#0e0d14;
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:36px;
+  box-shadow:0 32px 64px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+  overflow:hidden;
+  flex-shrink:0;
+}
+.phone-notch{
+  position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  width:60px;height:5px;background:rgba(255,255,255,0.08);border-radius:3px;z-index:30;
+}
+
+/* The ad inside the phone */
+.phone-screen{
+  position:relative;
+  height:420px;
+  overflow:hidden;
+  cursor:ew-resize;
+  /* prevent text selection while dragging */
+  -webkit-user-select:none;user-select:none;
+}
+
+/* BEFORE: flat static ad */
+.ps-before{
+  position:absolute;inset:0;
+  background:linear-gradient(170deg,#13111e 0%,#1a1730 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 20px;gap:14px;
+}
+.ps-brand-row{
+  display:flex;align-items:center;gap:8px;align-self:flex-start;
+}
+.ps-brand-dot{
+  width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(135deg,#c8a96e,#e8d09e);flex-shrink:0;
+}
+.ps-brand-name{
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:#c8a96e;
+}
+/* Product image placeholder — flat rectangle, grayscale feel */
+.ps-product-flat{
+  width:90px;height:130px;
+  background:linear-gradient(160deg,#28243a 0%,#1e1b2e 100%);
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.06);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;
+}
+.ps-product-flat svg{opacity:0.35}
+.ps-tagline{
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:700;
+  color:rgba(255,255,255,0.5);text-align:center;line-height:1.3;
+}
+.ps-cta-flat{
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:600;
+  padding:7px 18px;border-radius:100px;letter-spacing:.06em;
+  border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.25);
+  background:transparent;
+}
+.ps-label-before{
+  position:absolute;bottom:12px;left:12px;
+  font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:rgba(255,255,255,0.2);
+}
+
+/* AFTER: Flam-activated — same layout, alive */
+.ps-after{
+  position:absolute;inset:0;
+  background:linear-gradient(170deg,#100d1c 0%,#1a1235 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 20px;gap:14px;
+  /* clipped by the slider — only right portion shows */
+  clip-path:inset(0 0 0 100%);
+  transition:none; /* JS drives this */
+  will-change:clip-path;
+}
+.ps-product-live{
+  width:90px;height:130px;
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+/* 3D glow underneath product */
+.ps-product-live::before{
+  content:'';
+  position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);
+  width:70px;height:18px;border-radius:50%;
+  background:rgba(176,64,255,0.4);
+  filter:blur(8px);
+}
+.ps-product-live svg{
+  filter:drop-shadow(0 0 12px rgba(176,64,255,0.5)) drop-shadow(0 0 4px rgba(255,45,120,0.3));
+  transform:translateY(-4px) scale(1.08);
+}
+/* Voice chip */
+.ps-voice{
+  position:absolute;top:-10px;right:-22px;
+  display:flex;align-items:center;gap:5px;
+  background:rgba(0,207,244,0.12);border:1px solid rgba(0,207,244,0.35);
+  border-radius:100px;padding:4px 8px;white-space:nowrap;
+}
+.ps-voice-text{font-family:'JetBrains Mono',monospace;font-size:7.5px;color:var(--cy2);letter-spacing:.04em;}
+.ps-voice-bars{display:flex;align-items:center;gap:1.5px;}
+.ps-voice-bars span{
+  display:block;width:2px;border-radius:2px;background:var(--cy);
+  animation:vb .65s ease infinite alternate;
+}
+.ps-voice-bars span:nth-child(1){height:4px;animation-delay:0s}
+.ps-voice-bars span:nth-child(2){height:8px;animation-delay:.1s}
+.ps-voice-bars span:nth-child(3){height:5px;animation-delay:.2s}
+.ps-voice-bars span:nth-child(4){height:10px;animation-delay:.05s}
+@keyframes vb{from{opacity:.35}to{opacity:1}}
+.ps-tagline-live{
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:700;
+  color:var(--t1);text-align:center;line-height:1.3;
+}
+/* Live buy button */
+.ps-cta-live{
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:700;
+  padding:8px 20px;border-radius:100px;letter-spacing:.06em;
+  background:var(--grad);color:#fff;
+  box-shadow:0 4px 18px rgba(255,45,120,0.4);
+  border:none;
+}
+/* QR code chip */
+.ps-qr{
+  position:absolute;bottom:12px;right:12px;
+  width:28px;height:28px;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+  border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+}
+.ps-label-after{
+  position:absolute;bottom:12px;left:12px;
+  font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:rgba(255,45,120,0.5);
+}
+
+/* Drag handle */
+.ps-handle{
+  position:absolute;top:0;bottom:0;
+  width:2px;background:rgba(255,255,255,0.9);
+  left:50%; /* JS moves this */
+  transform:translateX(-50%);
+  z-index:20;
+  will-change:left;
+}
+.ps-handle-grip{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:28px;height:28px;border-radius:50%;
+  background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 12px rgba(0,0,0,0.4);
+}
+.ps-handle-grip::before{
+  content:'';
+  display:block;width:10px;height:10px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 5 L1 3 L1 7 Z' fill='%23333'/%3E%3Cpath d='M7 5 L9 3 L9 7 Z' fill='%23333'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* Phone bottom bar */
+.phone-bar{
+  padding:10px 20px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+.pb-label{
+  font-family:'JetBrains Mono',monospace;font-size:8.5px;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--t3);
+  transition:color .3s;
+}
+.pb-label.active{color:var(--pk2)}
+.pb-pct{
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:700;
+  color:var(--t2);transition:color .3s;
+}
+.pb-pct.active{color:var(--t1)}
+
+/* Hint below phone */
+.phone-hint{
+  text-align:center;margin-top:14px;
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--t3);
+}
+
+/* Side-by-side labels above phone */
+.phone-labels{
+  display:flex;justify-content:space-between;margin-bottom:10px;width:240px;
+}
+.pl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.07em;text-transform:uppercase;}
+.pl.before{color:var(--t3)}
+.pl.after{color:var(--pk2)}
+
+/* SECTION */
+section{padding:84px 5vw;border-top:1px solid var(--bdr)}
+.wrap{max-width:1160px;margin:0 auto}
+.sec-eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--t3);
+  margin-bottom:16px;display:flex;align-items:center;gap:10px;
+}
+.sec-eyebrow::before{content:'';display:block;width:20px;height:1px;background:var(--t3)}
+.sec-title{
+  font-family:'Syne',sans-serif;font-size:clamp(22px,3vw,34px);font-weight:700;
+  line-height:1.18;letter-spacing:-0.01em;color:var(--t1);margin-bottom:12px;
+}
+.sec-body{font-size:15.5px;color:var(--t2);line-height:1.75;max-width:680px;margin-bottom:44px}
+
+/* TAGS */
+.tag{
+  display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:100px;
+  border:1px solid var(--bdr);color:var(--t2);background:var(--bg2);
+}
+.tag-pk{border-color:rgba(255,45,120,0.25);color:var(--pk2);background:var(--pkdim)}
+.tag-cy{border-color:rgba(0,207,244,0.25);color:var(--cy2);background:var(--cydim)}
+.tag-vi{border-color:rgba(176,64,255,0.25);color:#c97aff;background:var(--viodim)}
+
+/* CARDS */
+.card{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:14px;
+  padding:28px 26px;transition:border-color .18s;
+}
+.card:hover{border-color:var(--bmd)}
+
+/* CATEGORY SECTION */
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.cat-grid{grid-template-columns:1fr}}
+.cat-card{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:14px;
+  padding:28px 26px;
+}
+.cat-label{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;
+}
+.cat-label.now{color:var(--pk2)}
+.cat-label.then{color:var(--t3)}
+.cat-head{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:10px;color:var(--t1)}
+.cat-desc{font-size:14px;color:var(--t2);line-height:1.68}
+
+.category-frame{
+  background:var(--bg3);border:1px solid rgba(176,64,255,0.2);border-radius:16px;
+  padding:36px;margin-bottom:28px;
+}
+.cf-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--t1);margin-bottom:10px}
+.cf-sub{font-size:14.5px;color:var(--t2);line-height:1.72;max-width:660px}
+.cf-sub strong{color:var(--t1);font-weight:500}
+
+/* MESSAGING AUDIT */
+.audit-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;
+}
+@media(max-width:700px){.audit-row{grid-template-columns:1fr}}
+.audit-card{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;padding:22px 20px;
+}
+.audit-card.current{border-color:rgba(224,80,80,0.15)}
+.audit-card.proposed{border-color:rgba(0,207,244,0.2)}
+.audit-label{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;
+}
+.audit-label.c{color:#e05050}
+.audit-label.p{color:var(--cy2)}
+.audit-text{font-size:14px;line-height:1.7;color:var(--t2)}
+.audit-text em{color:var(--t1);font-style:normal;font-weight:500}
+.audit-why{font-size:12.5px;color:var(--t3);margin-top:10px;padding-top:10px;border-top:1px solid var(--bdr)}
+
+.message-matrix{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;
+}
+@media(max-width:760px){.message-matrix{grid-template-columns:1fr}}
+.mm-card{
+  background:var(--bg3);border:1px solid var(--bdr);border-radius:12px;padding:22px 20px;
+}
+.mm-persona{
+  font-family:'Syne',sans-serif;font-size:12px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;
+}
+.mm-title{font-size:14px;font-weight:600;color:var(--t1);margin-bottom:8px;line-height:1.4}
+.mm-body{font-size:13px;color:var(--t2);line-height:1.65}
+.mm-hook{
+  font-size:13px;font-style:italic;color:var(--pk2);margin-top:10px;
+  padding-top:10px;border-top:1px solid var(--bdr);line-height:1.5;
+}
+
+/* GTM BRIEF */
+.gtm-phases{display:flex;flex-direction:column;gap:20px}
+.phase-card{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;
+  overflow:hidden;
+}
+.phase-header{
+  display:flex;align-items:center;gap:14px;padding:20px 22px;cursor:pointer;
+  transition:background .14s;
+}
+.phase-header:hover{background:var(--bg3)}
+.phase-num{
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;
+  color:var(--t3);letter-spacing:.06em;min-width:28px;
+}
+.phase-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--t1);flex:1}
+.phase-badge{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+.phase-icon{font-size:18px;color:var(--t3);transition:transform .2s}
+.phase-body{
+  display:none;padding:0 22px 22px;border-top:1px solid var(--bdr);margin-top:0;
+}
+.phase-card.open .phase-body{display:block}
+.phase-card.open .phase-icon{transform:rotate(90deg)}
+.phase-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:700px){.phase-row{grid-template-columns:1fr}}
+.phase-col-label{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:10px;
+}
+.phase-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.phase-list li{
+  font-size:13.5px;color:var(--t2);line-height:1.6;
+  padding-left:14px;position:relative;
+}
+.phase-list li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--t3)}
+
+/* ICP */
+.persona-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.ptab{
+  font-family:'Syne',sans-serif;font-size:12px;font-weight:600;
+  padding:7px 18px;border-radius:100px;border:1px solid var(--bdr);
+  color:var(--t2);background:transparent;cursor:pointer;transition:all .13s;
+  letter-spacing:.02em;
+}
+.ptab.active{background:var(--pkdim);border-color:rgba(255,45,120,0.35);color:var(--pk2)}
+.ptab:hover:not(.active){border-color:var(--bmd);color:var(--t1)}
+.persona-panel{display:none}
+.persona-panel.active{display:block}
+.persona-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+@media(max-width:860px){.persona-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.persona-grid{grid-template-columns:1fr}}
+.pg-card{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;padding:22px 20px;
+}
+.pg-label{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:8px;
+}
+.pg-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--t1);margin-bottom:10px}
+.pg-body{font-size:13.5px;color:var(--t2);line-height:1.65}
+.persona-full{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:14px;padding:28px;
+}
+.pf-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.pf-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--t1)}
+.pf-role{font-size:13px;color:var(--t2);margin-top:4px}
+.pf-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+@media(max-width:700px){.pf-cols{grid-template-columns:1fr}}
+.pf-col-label{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:10px;
+}
+.pf-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.pf-list li{font-size:13.5px;color:var(--t2);line-height:1.6;padding-left:14px;position:relative}
+.pf-list li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--t3)}
+.pf-quote{
+  background:var(--bg3);border-left:2px solid var(--pk);
+  border-radius:0 8px 8px 0;padding:14px 18px;margin-top:22px;
+  font-size:14px;color:var(--t2);line-height:1.65;font-style:italic;
+}
+
+/* COMPETITIVE */
+.comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:32px}
+@media(max-width:860px){.comp-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.comp-grid{grid-template-columns:1fr}}
+.comp-card{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;padding:22px 20px;
+}
+.comp-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--t1);margin-bottom:6px}
+.comp-type{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--t3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.comp-strength{font-size:13px;color:var(--t2);margin-bottom:8px;line-height:1.6}
+.comp-gap{
+  font-size:13px;color:var(--pk2);padding:8px 12px;
+  background:var(--pkdim);border-radius:7px;line-height:1.5;margin-top:8px;
+}
+.comp-gap::before{content:'Flam angle: ';font-weight:600;color:var(--pk)}
+.wedge-box{
+  background:var(--bg3);border:1px solid rgba(0,207,244,0.18);border-radius:14px;padding:28px;
+}
+.wedge-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--t1);margin-bottom:16px}
+.wedge-items{display:flex;flex-direction:column;gap:12px}
+.wedge-item{
+  display:flex;gap:14px;align-items:flex-start;
+  font-size:14px;color:var(--t2);line-height:1.65;
+}
+.wedge-item .wi-label{
+  font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;
+  background:var(--cydim);color:var(--cy2);border:1px solid rgba(0,207,244,0.2);
+  white-space:nowrap;flex-shrink:0;margin-top:2px;
+}
+
+/* LAUNCH CALENDAR */
+.launch-timeline{position:relative;margin-top:8px}
+.lt-line{
+  position:absolute;left:11px;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom, var(--pk), var(--vio), var(--cy));
+}
+.lt-items{display:flex;flex-direction:column;gap:24px;padding-left:36px}
+.lt-item{position:relative}
+.lt-dot{
+  position:absolute;left:-31px;top:4px;width:9px;height:9px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--pk);
+  transition:border-color .2s;
+}
+.lt-item:nth-child(2) .lt-dot{border-color:var(--vio)}
+.lt-item:nth-child(3) .lt-dot{border-color:var(--cy)}
+.lt-item:nth-child(4) .lt-dot{border-color:var(--cy)}
+.lt-time{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:4px;
+}
+.lt-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--t1);margin-bottom:6px}
+.lt-body{font-size:13.5px;color:var(--t2);line-height:1.65;max-width:600px}
+
+/* OTHER RELEVANT WORK */
+.pow-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.pow-grid{grid-template-columns:1fr}}
+.pow-card{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;padding:22px 20px;
+  text-decoration:none;display:block;transition:border-color .15s,background .15s;
+}
+.pow-card:hover{border-color:var(--bmd);background:var(--bg3)}
+.pow-co{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--t1);margin-bottom:4px}
+.pow-role{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin-bottom:10px}
+.pow-desc{font-size:13px;color:var(--t2);line-height:1.62}
+.pow-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+
+/* FOOTER */
+footer{
+  padding:52px 5vw;border-top:1px solid var(--bdr);text-align:center;
+}
+.foot-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.fl{
+  font-family:'Syne',sans-serif;font-size:12px;font-weight:500;
+  color:var(--t2);text-decoration:none;letter-spacing:.03em;
+  transition:color .13s;display:flex;align-items:center;gap:6px;
+}
+.fl:hover{color:var(--t1)}
+.fl svg{width:14px;height:14px;flex-shrink:0}
+.foot-line{font-size:12px;color:var(--t3);font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
+.foot-line a{color:inherit;text-decoration:none}
+.foot-line a:hover{color:var(--t2)}
+
+/* DIVIDER */
+.divider{width:100%;height:1px;background:var(--bdr);margin:32px 0}
+
+/* UTILITY */
+.mt16{margin-top:16px}
+.mt24{margin-top:24px}
+.mt32{margin-top:32px}
+.highlight{color:var(--t1);font-weight:500}
+
+/* GLOW CHIP */
+.gchip{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500;
+  padding:5px 14px 5px 10px;border-radius:100px;
+  border:1px solid rgba(255,45,120,0.25);background:rgba(255,45,120,0.07);
+  color:var(--pk2);letter-spacing:.04em;
+}
+.gchip .dot{width:5px;height:5px;border-radius:50%;background:var(--pk);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="rbar"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-i">
+    <div class="nav-logo"><span class="hi">Flam</span> · Proof of Work</div>
+    <div class="nav-links">
+      <a class="nl" href="#category">Category</a>
+      <a class="nl" href="#messaging">Messaging</a>
+      <a class="nl" href="#gtm">GTM Brief</a>
+      <a class="nl" href="#icp">ICP</a>
+      <a class="nl" href="#competitive">Competitive</a>
+      <a class="nl" href="#work">Other Work</a>
+    </div>
+    <a class="nav-cta desk" href="https://drive.google.com/file/d/1lyjH9HGfm84n3CpNUuJmgkoqRdv8y8TX/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+    <button class="nav-mob" id="mobBtn" aria-label="Menu">
+      <div class="hbg"><span></span><span></span><span></span></div>
+    </button>
+  </div>
+  <div class="mob-menu" id="mobMenu">
+    <a class="nl" href="#category">Category</a>
+    <a class="nl" href="#messaging">Messaging</a>
+    <a class="nl" href="#gtm">GTM Brief</a>
+    <a class="nl" href="#icp">ICP</a>
+    <a class="nl" href="#competitive">Competitive</a>
+    <a class="nl" href="#work">Other Work</a>
+    <a class="nav-cta" href="https://drive.google.com/file/d/1lyjH9HGfm84n3CpNUuJmgkoqRdv8y8TX/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+
+  <!-- LEFT: headline + stats -->
+  <div class="hero-left">
+    <div class="hero-eyebrow">Proof of Work · Bhanu Kumar</div>
+    <h1 class="hero-title">
+      The format<br>after <span class="shimmer">video</span><br>needs its<br>first PMM.
+    </h1>
+    <p class="hero-sub">
+      Strategic thinking on positioning, GTM, and messaging for Flam's category-defining moment.
+    </p>
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-val">$22<span class="unit">M</span></div>
+        <div class="hstat-lbl">Total raised</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val">500<span class="unit">M+</span></div>
+        <div class="hstat-lbl">Digital reach</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val">&lt;300<span class="unit">ms</span></div>
+        <div class="hstat-lbl">First frame</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val">F500</div>
+        <div class="hstat-lbl">Brand clients</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: before/after drag slider inside a phone frame -->
+  <div class="hero-right">
+    <div>
+      <div class="phone-labels">
+        <span class="pl before">Without Flam</span>
+        <span class="pl after">With Flam</span>
+      </div>
+
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+
+        <div class="phone-screen" id="phoneScreen">
+
+          <!-- BEFORE: flat static ad -->
+          <div class="ps-before">
+            <div class="ps-brand-row">
+              <div class="ps-brand-dot"></div>
+              <div class="ps-brand-name">Aurore</div>
+            </div>
+            <div class="ps-product-flat">
+              <!-- flat bottle SVG, low opacity / greyscale -->
+              <svg width="52" height="96" viewBox="0 0 52 96" fill="none">
+                <rect x="8" y="36" width="36" height="52" rx="6" fill="rgba(255,255,255,0.08)"/>
+                <rect x="18" y="20" width="16" height="18" rx="3" fill="rgba(255,255,255,0.06)"/>
+                <rect x="15" y="12" width="22" height="10" rx="4" fill="rgba(255,255,255,0.1)"/>
+                <rect x="13" y="50" width="26" height="26" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.06)" stroke-width="0.5"/>
+                <rect x="18" y="57" width="16" height="1.5" rx="0.75" fill="rgba(255,255,255,0.12)"/>
+                <rect x="20" y="62" width="12" height="1" rx="0.5" fill="rgba(255,255,255,0.07)"/>
+              </svg>
+            </div>
+            <div class="ps-tagline">Presence,<br>bottled.</div>
+            <div class="ps-cta-flat">Shop Now</div>
+            <div class="ps-label-before">Static ad</div>
+          </div>
+
+          <!-- AFTER: Flam-activated — same content, alive -->
+          <div class="ps-after" id="psAfter">
+            <div class="ps-brand-row">
+              <div class="ps-brand-dot"></div>
+              <div class="ps-brand-name">Aurore</div>
+            </div>
+            <div class="ps-product-live">
+              <!-- same bottle, now glowing + lifted -->
+              <svg width="52" height="96" viewBox="0 0 52 96" fill="none">
+                <rect x="8" y="36" width="36" height="52" rx="6" fill="url(#pb1)"/>
+                <rect x="18" y="20" width="16" height="18" rx="3" fill="url(#pb2)"/>
+                <rect x="15" y="12" width="22" height="10" rx="4" fill="url(#pb3)"/>
+                <rect x="13" y="50" width="26" height="26" rx="3" fill="rgba(255,255,255,0.06)" stroke="rgba(200,169,110,0.25)" stroke-width="0.5"/>
+                <rect x="18" y="57" width="16" height="1.5" rx="0.75" fill="rgba(200,169,110,0.45)"/>
+                <rect x="20" y="62" width="12" height="1" rx="0.5" fill="rgba(200,169,110,0.2)"/>
+                <line x1="12" y1="42" x2="12" y2="78" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                <defs>
+                  <linearGradient id="pb1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#2a1f4a"/>
+                    <stop offset="100%" stop-color="#1a1535"/>
+                  </linearGradient>
+                  <linearGradient id="pb2" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#221a42"/>
+                    <stop offset="100%" stop-color="#2e2252"/>
+                  </linearGradient>
+                  <linearGradient id="pb3" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#c8a96e"/>
+                    <stop offset="100%" stop-color="#a07838"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <!-- voice chip floating top-right of product -->
+              <div class="ps-voice">
+                <div class="ps-voice-bars">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <span class="ps-voice-text">"Show in gold"</span>
+              </div>
+            </div>
+            <div class="ps-tagline-live">Presence,<br>bottled.</div>
+            <div class="ps-cta-live">Add to bag — ₹4,200</div>
+            <!-- QR code chip bottom right -->
+            <div class="ps-qr">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <rect x="1" y="1" width="5" height="5" rx="0.5" stroke="rgba(255,255,255,0.4)" stroke-width="1" fill="none"/>
+                <rect x="8" y="1" width="5" height="5" rx="0.5" stroke="rgba(255,255,255,0.4)" stroke-width="1" fill="none"/>
+                <rect x="1" y="8" width="5" height="5" rx="0.5" stroke="rgba(255,255,255,0.4)" stroke-width="1" fill="none"/>
+                <rect x="2.5" y="2.5" width="2" height="2" fill="rgba(255,255,255,0.3)"/>
+                <rect x="9.5" y="2.5" width="2" height="2" fill="rgba(255,255,255,0.3)"/>
+                <rect x="2.5" y="9.5" width="2" height="2" fill="rgba(255,255,255,0.3)"/>
+                <rect x="9" y="8" width="1.5" height="1.5" fill="rgba(255,255,255,0.2)"/>
+                <rect x="11" y="10" width="1.5" height="1.5" fill="rgba(255,255,255,0.2)"/>
+                <rect x="9" y="11" width="1.5" height="1.5" fill="rgba(255,255,255,0.2)"/>
+              </svg>
+            </div>
+            <div class="ps-label-after">Live Flam</div>
+          </div>
+
+          <!-- drag handle -->
+          <div class="ps-handle" id="psHandle">
+            <div class="ps-handle-grip"></div>
+          </div>
+
+        </div><!-- /phone-screen -->
+
+        <div class="phone-bar">
+          <div class="pb-label" id="pbLabel">Drag to reveal</div>
+          <div class="pb-pct" id="pbPct">50%</div>
+        </div>
+      </div><!-- /phone-frame -->
+
+      <div class="phone-hint">← drag to compare →</div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORY FRAMING -->
+<section id="category">
+  <div class="wrap">
+    <div class="sec-eyebrow">01 / Category Framing</div>
+    <h2 class="sec-title">What Flam is really selling</h2>
+    <p class="sec-body">Flam sits at a genuinely awkward moment: technically it's AI infrastructure, creatively it's a content format, commercially it's an enterprise martech platform. This is the founding PMM's most important problem. Pick the wrong category and you're always explaining yourself. Pick the right one and buyers lean in.</p>
+
+    <div class="category-frame reveal">
+      <div class="gchip" style="margin-bottom:20px"><span class="dot"></span>Proposed category name</div>
+      <div class="cf-title">Interactive Content Infrastructure</div>
+      <p class="cf-sub">
+        Not "mixed reality." Not "immersive advertising." Those frames carry baggage (cost, complexity, AR headsets).
+        Flam's actual sell is simpler and more powerful: <strong>turn any touchpoint into a living, responding experience</strong> without an app, without a dev team, without rebuilding anything.
+        That's infrastructure for the next content format, not a campaign tool.
+      </p>
+    </div>
+
+    <div class="cat-grid reveal">
+      <div class="cat-card">
+        <div class="cat-label then">Where the market has been</div>
+        <div class="cat-head">Video is still the ceiling</div>
+        <div class="cat-desc">For three decades, content evolved from text to image to video to short-form. Each shift created platform giants. Brands got better at broadcasting. None of it made content two-way.</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-label now">Where Flam puts the floor</div>
+        <div class="cat-head">Interaction is the new format</div>
+        <div class="cat-desc">Flam isn't a better ad unit. It's a new content primitive: stream-able, interaction-native, deployable across every channel at sub-300ms. The next category on the content stack.</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-label then">The old objection</div>
+        <div class="cat-head">Interactive = expensive and slow</div>
+        <div class="cat-desc">AR required app downloads, long build cycles, specialized agencies, and still only reached the fraction of users who bothered to install something.</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-label now">The Flam answer</div>
+        <div class="cat-head">App-less, prompt-driven, live in days</div>
+        <div class="cat-desc">Fable, Fantom, and Falcon do what used to require a production studio. A QR code or link activates it. The brand's existing distribution channels carry it.</div>
+      </div>
+    </div>
+
+    <div class="card reveal mt32">
+      <div class="cat-label" style="color:var(--cy2);margin-bottom:12px">Why naming this category matters now</div>
+      <p style="font-size:14px;color:var(--t2);line-height:1.72;max-width:700px">
+        Most category-defining companies wait too long to name what they are. By the time a competitor does it for you, you're defending someone else's frame. Flam has the product traction, the enterprise clients, and the Series A momentum to own this conversation in 2025. The first PMM should walk in with a category name on day one.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- MESSAGING AUDIT -->
+<section id="messaging">
+  <div class="wrap">
+    <div class="sec-eyebrow">02 / Messaging Audit</div>
+    <h2 class="sec-title">What the current messaging gets right, and where it leaks</h2>
+    <p class="sec-body">Flam's website is visually striking, but the copy is doing two jobs at once: selling the technology and explaining the category. When you're category-creating, those need to be separate moves.</p>
+
+    <div class="audit-row reveal">
+      <div class="audit-card current">
+        <div class="audit-label c">Current homepage headline</div>
+        <div class="audit-text">"AI for the internet beyond videos"</div>
+        <div class="audit-why">Strong frame, but reads as a product description. Doesn't land the business case for a CMO who hasn't heard of Flam. "Beyond videos" creates curiosity but doesn't anchor value.</div>
+      </div>
+      <div class="audit-card proposed">
+        <div class="audit-label p">Sharpened version</div>
+        <div class="audit-text"><em>"Your audience scrolls past video. Flam makes your content scroll back."</em></div>
+        <div class="audit-why">Leads with the buyer's problem (passive consumption, declining attention), then positions Flam as the fix. Works for CMO, Head of Digital, VP Marketing without requiring them to know what MR is.</div>
+      </div>
+    </div>
+
+    <div class="audit-row reveal">
+      <div class="audit-card current">
+        <div class="audit-label c">Current model section copy</div>
+        <div class="audit-text">"Frontier intelligence built for human machine interactions"</div>
+        <div class="audit-why">Too abstract for enterprise buyers. "Human machine interactions" sounds like robotics, not marketing. Undersells the creative power of Fable, Fantom, and Falcon.</div>
+      </div>
+      <div class="audit-card proposed">
+        <div class="audit-label p">Sharpened version</div>
+        <div class="audit-text"><em>"Three models. One stack. Built so brands don't need a studio."</em></div>
+        <div class="audit-why">Speaks directly to the cost and speed objection that enterprise marketers have. Makes the model family feel like a business advantage, not a technology demo.</div>
+      </div>
+    </div>
+
+    <div class="audit-row reveal">
+      <div class="audit-card current">
+        <div class="audit-label c">Current CTA on homepage</div>
+        <div class="audit-text">"Get Demo"</div>
+        <div class="audit-why">Generic. Commits the buyer to a sales call before they've seen enough to want one. Creates friction early in the funnel for someone still figuring out what Flam is.</div>
+      </div>
+      <div class="audit-card proposed">
+        <div class="audit-label p">Sharpened version</div>
+        <div class="audit-text"><em>"See a Flam in action" (primary) / "Get a Custom Demo" (secondary)</em></div>
+        <div class="audit-why">Primary CTA lowers the barrier, drives top-funnel curiosity. Secondary CTA captures bottom-funnel intent. Two jobs, two asks.</div>
+      </div>
+    </div>
+
+    <div class="mt32">
+      <div class="sec-eyebrow" style="margin-bottom:16px;margin-top:0">Messaging architecture by persona</div>
+      <div class="message-matrix">
+        <div class="mm-card reveal">
+          <div class="mm-persona" style="color:var(--pk2)">CMO / VP Marketing</div>
+          <div class="mm-title">The attention problem isn't a creative problem</div>
+          <div class="mm-body">Flam turns passive impressions into interactions. Same distribution channels, same media spend, meaningfully more engagement and conversion signal.</div>
+          <div class="mm-hook">"Our Samsung campaign saw consumers spending 3x longer with the content vs. a video ad."</div>
+        </div>
+        <div class="mm-card reveal">
+          <div class="mm-persona" style="color:var(--vio)">Head of Digital / Growth</div>
+          <div class="mm-title">Interactive content that lives inside your existing stack</div>
+          <div class="mm-body">No app. No SDK integration required. Flam deploys through QR, web embed, or link. It fits into the channels you already own rather than adding a new one.</div>
+          <div class="mm-hook">"Launch a live interactive experience in days, not months. Our prompt-to-Flam workflow cuts production cycles dramatically."</div>
+        </div>
+        <div class="mm-card reveal">
+          <div class="mm-persona" style="color:var(--cy2)">Head of Commerce / E-comm</div>
+          <div class="mm-title">From product page to immersive storefront</div>
+          <div class="mm-body">Flam's integrated checkout brings voice-driven purchase, immersive product display, and real-time inventory directly into the experience layer. No redirect, no friction.</div>
+          <div class="mm-hook">"Customers interact with the product the way they would in a store. Then they buy without leaving."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GTM BRIEF -->
+<section id="gtm">
+  <div class="wrap">
+    <div class="sec-eyebrow">03 / GTM Brief</div>
+    <h2 class="sec-title">How I'd approach the first 90 days as Flam's PMM</h2>
+    <p class="sec-body">Flam has enterprise clients, model launches, and a Series A. What it doesn't have is a coherent narrative that ties them together for buyers. The first GTM motion should be about establishing the category frame before it ships any feature-led campaigns.</p>
+
+    <div class="gtm-phases reveal">
+
+      <div class="phase-card open">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <span class="phase-num">01</span>
+          <span class="phase-title">Foundation: Category Narrative &amp; Positioning Architecture</span>
+          <span class="tag tag-pk phase-badge">Days 1–30</span>
+          <span class="phase-icon">›</span>
+        </div>
+        <div class="phase-body">
+          <p style="font-size:14px;color:var(--t2);line-height:1.7;margin-top:16px;max-width:680px">
+            Before anything ships, the PMM function needs a stable internal north star: what Flam is, who it's for, why now, and what it displaces. Without this, every launch, deck, and sales conversation will drift.
+          </p>
+          <div class="phase-row">
+            <div>
+              <div class="phase-col-label">Deliverables</div>
+              <ul class="phase-list">
+                <li>One-page positioning brief: category name, hero proof point, competitive displacement</li>
+                <li>Persona map across CMO, VP Digital, Head of Commerce, Head of Marketing Tech</li>
+                <li>Message house with primary narrative, tier-2 pillars by persona, and objection responses</li>
+                <li>Internal glossary: align team on "Flam," "Fable/Fantom/Falcon," "interactive content"</li>
+              </ul>
+            </div>
+            <div>
+              <div class="phase-col-label">Input needed from founders</div>
+              <ul class="phase-list">
+                <li>Top 5 client case studies with real metrics (engagement lift, conversion delta)</li>
+                <li>Win/loss patterns from last 10 enterprise sales cycles</li>
+                <li>Product roadmap for next 2 quarters at category level</li>
+                <li>Existing sales deck and competitive objections the team hears most often</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <span class="phase-num">02</span>
+          <span class="phase-title">Activation: First Launches &amp; Sales Enablement</span>
+          <span class="tag tag-vi phase-badge">Days 30–60</span>
+          <span class="phase-icon">›</span>
+        </div>
+        <div class="phase-body">
+          <p style="font-size:14px;color:var(--t2);line-height:1.7;margin-top:16px;max-width:680px">
+            Armed with positioning, the next move is arming the revenue team and shipping the first externally visible launch. This is where the category frame hits the real world.
+          </p>
+          <div class="phase-row">
+            <div>
+              <div class="phase-col-label">Deliverables</div>
+              <ul class="phase-list">
+                <li>Sales deck refresh: problem, Flam category frame, proof, model family, pricing tier overview</li>
+                <li>Competitive battle cards: vs. legacy AR vendors, martech incumbents, video ad platforms</li>
+                <li>Case study library: 3 flagship stories across Advertising, Commerce, Communication</li>
+                <li>First external launch: Fable 2.0 positioning, announcement copy, analyst/press brief</li>
+              </ul>
+            </div>
+            <div>
+              <div class="phase-col-label">Success looks like</div>
+              <ul class="phase-list">
+                <li>Sales team using the new deck in enterprise pitches within 45 days</li>
+                <li>Inbound from at least one tier-1 analyst or trade press off the Fable launch</li>
+                <li>Win rate data being tracked for the first time in a structured way</li>
+                <li>Prospect feedback indicating clearer understanding of what Flam is</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <span class="phase-num">03</span>
+          <span class="phase-title">Scale: Category Leadership Motion</span>
+          <span class="tag tag-cy phase-badge">Days 60–90</span>
+          <span class="phase-icon">›</span>
+        </div>
+        <div class="phase-body">
+          <p style="font-size:14px;color:var(--t2);line-height:1.7;margin-top:16px;max-width:680px">
+            By day 60, the foundation is stable and revenue team is enabled. Now the PMM function turns outward: building the external signal that tells the market Flam is defining a category, not joining one.
+          </p>
+          <div class="phase-row">
+            <div>
+              <div class="phase-col-label">Deliverables</div>
+              <ul class="phase-list">
+                <li>Category manifesto: "The State of Interactive Content" — original research + Flam POV</li>
+                <li>Analyst relations plan: Gartner, Forrester, IDC briefings on the new category</li>
+                <li>ICP-led content calendar: owned channels speaking directly to CMO, Head of Digital pain</li>
+                <li>Demand gen input: campaign brief for paid/ABM targeting enterprise marketing leaders</li>
+              </ul>
+            </div>
+            <div>
+              <div class="phase-col-label">Metrics to track</div>
+              <ul class="phase-list">
+                <li>Sales cycle length before vs. after positioning refresh</li>
+                <li>% of prospects who correctly describe Flam's category without prompting</li>
+                <li>Share of voice in "interactive content" and "AI marketing platform" searches</li>
+                <li>Pipeline sourced from content / inbound vs. pure outbound</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sec-eyebrow" style="margin-bottom:16px;margin-top:0">Launch motion for Fable 2.0</div>
+    <div class="launch-timeline reveal">
+      <div class="lt-line"></div>
+      <div class="lt-items">
+        <div class="lt-item">
+          <div class="lt-dot"></div>
+          <div class="lt-time">T minus 3 weeks</div>
+          <div class="lt-title">Internal readiness</div>
+          <div class="lt-body">Sales and CS fully briefed on Fable 2.0 capabilities, pricing impact, and top use cases. Competitive response prepared for "how is this different from your previous model?" Objection handling documented.</div>
+        </div>
+        <div class="lt-item">
+          <div class="lt-dot"></div>
+          <div class="lt-time">T minus 2 weeks</div>
+          <div class="lt-title">Seeding &amp; analyst briefings</div>
+          <div class="lt-body">Selected enterprise clients given early access for co-launch testimonials. Briefings to relevant tech and martech analysts with embargo. Trade press pitch sent to Campaign, The Drum, and marketing-tech trades.</div>
+        </div>
+        <div class="lt-item">
+          <div class="lt-dot"></div>
+          <div class="lt-time">Launch day</div>
+          <div class="lt-title">Public launch across channels</div>
+          <div class="lt-body">Blog post with model specs in plain language + business use cases. Social posts across LinkedIn and X with interactive demos. Press release on wire. Founders post on LinkedIn with personal POV on what Fable 2.0 enables.</div>
+        </div>
+        <div class="lt-item">
+          <div class="lt-dot"></div>
+          <div class="lt-time">T plus 2 weeks</div>
+          <div class="lt-title">Campaign activation</div>
+          <div class="lt-body">Retargeting campaign for homepage visitors. ABM campaign targeting enterprise marketing and e-commerce leaders. Client case study featuring Fable 2.0 pushed to LinkedIn and newsletter. AMA or demo webinar for prospects.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ICP -->
+<section id="icp">
+  <div class="wrap">
+    <div class="sec-eyebrow">04 / ICP &amp; Buyer Personas</div>
+    <h2 class="sec-title">Three buyers, three completely different conversations</h2>
+    <p class="sec-body">Flam's platform spans advertising, commerce, and communication. That's powerful but it creates a trap: trying to speak to all three at once means speaking clearly to none. Each persona needs a different frame, different proof, and different entry point.</p>
+
+    <div class="persona-tabs reveal">
+      <button class="ptab active" onclick="switchPersona('cmo')">CMO / VP Marketing</button>
+      <button class="ptab" onclick="switchPersona('digital')">Head of Digital</button>
+      <button class="ptab" onclick="switchPersona('commerce')">Head of Commerce</button>
+    </div>
+
+    <div id="p-cmo" class="persona-panel active reveal">
+      <div class="persona-full">
+        <div class="pf-top">
+          <div>
+            <div class="pf-name">The Growth-Pressured Brand Marketer</div>
+            <div class="pf-role">CMO, VP Marketing — Fortune 500 / large enterprise consumer brand</div>
+          </div>
+          <div class="tag tag-pk">Primary buyer</div>
+        </div>
+        <div class="pf-cols">
+          <div>
+            <div class="pf-col-label">Problems they're sitting with</div>
+            <ul class="pf-list">
+              <li>Video CPMs rising, engagement rates flattening. The old playbook isn't returning what it used to.</li>
+              <li>Attribution is getting harder, especially across TV and OOH. Can't prove what's working.</li>
+              <li>Agency creative cycles are slow. Campaign production takes months, not weeks.</li>
+              <li>Board wants innovation. They want proof that the budget is doing something new.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="pf-col-label">What Flam solves for them</div>
+            <ul class="pf-list">
+              <li>Interactive content creates a measurable engagement signal that passive video doesn't produce.</li>
+              <li>Flam Codes on OOH and TV let them close the attribution loop on mass media for the first time.</li>
+              <li>Prompt-to-Flam collapses creative production cycles from months to days.</li>
+              <li>Fortune 500 clients like Google, Samsung, Emirates give them peer-level social proof.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="pf-col-label">How to reach them</div>
+            <ul class="pf-list">
+              <li>LinkedIn content speaking to attention economics and the death of passive advertising</li>
+              <li>Exec dinners at Cannes, Dmexco, and major brand marketing summits</li>
+              <li>Case studies structured around business outcomes, not technology specs</li>
+              <li>Category manifesto as thought leadership, co-branded with a client</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pf-quote">
+          "If I can show the board a Flipkart campaign where customers were interacting with the product inside a newspaper ad, and then buying from their phone, that's a story I can defend in a budget review."
+        </div>
+      </div>
+    </div>
+
+    <div id="p-digital" class="persona-panel reveal">
+      <div class="persona-full">
+        <div class="pf-top">
+          <div>
+            <div class="pf-name">The Digital Experience Owner</div>
+            <div class="pf-role">Head of Digital, VP Digital Transformation, Growth Lead — mid-to-large enterprise</div>
+          </div>
+          <div class="tag tag-vi">Secondary buyer</div>
+        </div>
+        <div class="pf-cols">
+          <div>
+            <div class="pf-col-label">Problems they're sitting with</div>
+            <ul class="pf-list">
+              <li>Digital experiences feel samey. Every brand has the same CTA-heavy landing page flow.</li>
+              <li>Dev bandwidth is the bottleneck. Interesting ideas get queued for months before shipping.</li>
+              <li>Short-form video got them reach, but not depth. Low dwell time, low brand recall.</li>
+              <li>WhatsApp and SMS channels are under-leveraged. Still mostly text and static images.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="pf-col-label">What Flam solves for them</div>
+            <ul class="pf-list">
+              <li>Interactive Flams can be embedded on web, sent via WhatsApp link, or anchored to any image without engineering resources.</li>
+              <li>Omni-channel deployment from a single creation pipeline removes the per-channel rebuild problem.</li>
+              <li>Voice and tap interactions in 100+ languages lets them address regional audiences at scale.</li>
+              <li>Measurable interaction data gives them the behavioral depth video never could.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="pf-col-label">How to reach them</div>
+            <ul class="pf-list">
+              <li>Technical product demos showing the embed flow, not just the finished experience</li>
+              <li>Developer and marketer-focused webinars on workflow integration</li>
+              <li>Content on emerging channels: how to activate WhatsApp and digital OOH interactively</li>
+              <li>LinkedIn and trade press in the marketing technology and CX space</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pf-quote">
+          "I need things that actually ship. If your tool requires a full dev sprint every time a campaign needs updating, I can't use it. Show me the end-to-end flow from prompt to live."
+        </div>
+      </div>
+    </div>
+
+    <div id="p-commerce" class="persona-panel reveal">
+      <div class="persona-full">
+        <div class="pf-top">
+          <div>
+            <div class="pf-name">The Commerce Conversion Owner</div>
+            <div class="pf-role">Head of E-commerce, VP Commerce, Head of D2C — retail, FMCG, consumer brands</div>
+          </div>
+          <div class="tag tag-cy">Emerging buyer</div>
+        </div>
+        <div class="pf-cols">
+          <div>
+            <div class="pf-col-label">Problems they're sitting with</div>
+            <ul class="pf-list">
+              <li>Product pages aren't doing enough. Static images and video can't replicate the tactile feel of in-store.</li>
+              <li>Checkout drop-off is a persistent leak. Too many steps between intent and conversion.</li>
+              <li>Category pages feel generic. No way to differentiate a product digitally beyond price.</li>
+              <li>Retail shelf and packaging are untapped digital real estate.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="pf-col-label">What Flam solves for them</div>
+            <ul class="pf-list">
+              <li>Immersive product display in real-time, voice search in natural language, and zero-click checkout inside a single Flam experience.</li>
+              <li>Flam Codes on physical packaging turn every retail touchpoint into a digital entry point.</li>
+              <li>No app required means the conversion flow captures walk-in shoppers without a download barrier.</li>
+              <li>Inventory and order APIs integrate directly, so the experience and the transaction are one layer.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="pf-col-label">How to reach them</div>
+            <ul class="pf-list">
+              <li>Retail and e-commerce conferences: NRF, Shoptalk, India Retail Forum</li>
+              <li>Case studies built around conversion rate lift and basket size metrics</li>
+              <li>Demos showing the in-store to digital bridge (Flam Code on shelf, experience on phone)</li>
+              <li>Partnerships with e-commerce platforms: Shopify, Flipkart, Magento integration stories</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pf-quote">
+          "If a customer can scan the packet, see the product in 3D, speak their size, and check out — all on their phone — I've just turned a physical shelf into a digital conversion channel."
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITIVE -->
+<section id="competitive">
+  <div class="wrap">
+    <div class="sec-eyebrow">05 / Competitive Landscape</div>
+    <h2 class="sec-title">The landscape Flam operates in — and where it wins</h2>
+    <p class="sec-body">Flam gets compared to different things by different buyers: AR platforms, video ad tools, martech point solutions. Most of those comparisons are wrong, and the PMM's job is to make that clear before the sales conversation gets muddled.</p>
+
+    <div class="comp-grid">
+      <div class="comp-card reveal">
+        <div class="comp-name">Legacy AR Platforms</div>
+        <div class="comp-type">Niantic, 8th Wall, Snap AR</div>
+        <div class="comp-strength">Developer-built, app-dependent or Snapchat-walled garden. High production cost, long timelines, limited enterprise distribution flexibility.</div>
+        <div class="comp-gap">App-less deployment across any touchpoint at a fraction of the build cost. Brands own the distribution, not a platform.</div>
+      </div>
+      <div class="comp-card reveal">
+        <div class="comp-name">Video &amp; Rich Media Ad Networks</div>
+        <div class="comp-type">Google Video, Meta Reels, CTV platforms</div>
+        <div class="comp-strength">Massive reach, strong measurement infrastructure, familiar to media buyers. But fundamentally passive — content goes out, audience watches.</div>
+        <div class="comp-gap">Interactive content creates behavioral data video can't. Every tap, voice command, and checkout is a signal the ad network will never capture.</div>
+      </div>
+      <div class="comp-card reveal">
+        <div class="comp-name">Martech Point Solutions</div>
+        <div class="comp-type">Movable Ink, Eko, Jivox</div>
+        <div class="comp-strength">Dynamic personalization within existing ad formats. Strong with email and web. But still image/video-native, not built for the interactive streaming layer.</div>
+        <div class="comp-gap">Flam isn't personalizing video, it's replacing it. A fundamentally different content primitive with native interactivity, not personalization bolted on.</div>
+      </div>
+      <div class="comp-card reveal">
+        <div class="comp-name">E-commerce Experience Tools</div>
+        <div class="comp-type">Vertebrae (now Snap), Bold Commerce, Threekit</div>
+        <div class="comp-strength">3D product visualization on product pages. Helps conversion in a narrow surface area. Doesn't travel across channels or integrate communication and advertising.</div>
+        <div class="comp-gap">Flam's commerce layer connects product display, voice checkout, and omni-channel delivery in one stack. Not just the PDP, every touchpoint.</div>
+      </div>
+      <div class="comp-card reveal">
+        <div class="comp-name">AI Content Tools</div>
+        <div class="comp-type">Runway, Pika, HeyGen</div>
+        <div class="comp-strength">Fast AI video generation. Strong for social content production. Growing enterprise adoption for marketing asset creation.</div>
+        <div class="comp-gap">These generate video. Flam generates interactive experiences. The output is a different format entirely, not a faster version of the same thing.</div>
+      </div>
+      <div class="comp-card reveal">
+        <div class="comp-name">Enterprise Martech Platforms</div>
+        <div class="comp-type">Adobe Experience Cloud, Salesforce Marketing Cloud</div>
+        <div class="comp-strength">Deep enterprise relationships, integrated workflows, strong measurement. But built for orchestrating existing content formats, not generating new ones.</div>
+        <div class="comp-gap">Flam sits at the creation and delivery layer, not the orchestration layer. A complement, not a competitor — and a potential integration story.</div>
+      </div>
+    </div>
+
+    <div class="wedge-box reveal">
+      <div class="wedge-title">Flam's competitive wedge in one sentence</div>
+      <div class="wedge-items">
+        <div class="wedge-item">
+          <span class="wi-label">The frame</span>
+          <span>When a buyer asks "how is Flam different from what we already use," the answer is: Flam is the first infrastructure layer for interactive content as a format, not a feature. Everything else makes better video or adds interaction as an afterthought. Flam built the stack from the ground up for interaction-first, streaming-native, app-less delivery.</span>
+        </div>
+        <div class="wedge-item">
+          <span class="wi-label">Proof</span>
+          <span>The three proprietary models (Fable, Fantom, Falcon) aren't wrappers on existing AI. They were built specifically for real-time interactive content generation, temporal 3D decoding, and personality-aware communication at enterprise scale. That's the moat.</span>
+        </div>
+        <div class="wedge-item">
+          <span class="wi-label">Displacement</span>
+          <span>The honest version: Flam doesn't replace video budgets on day one. It earns its way in by outperforming video on engagement and conversion metrics on a comparable media spend, then grows as marketers reallocate from passive to active formats.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OTHER WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-eyebrow">06 / Other Relevant Work</div>
+    <h2 class="sec-title">Selected proof of work across past roles</h2>
+    <p class="sec-body">Previous strategic and GTM work across B2B SaaS, fintech, and developer tools. Each piece is tailored to the company, not a template.</p>
+
+    <div class="pow-grid">
+      <a class="pow-card reveal" href="https://bhanuexcalibur.github.io/Locad/" target="_blank" rel="noopener">
+        <div class="pow-co">Locad</div>
+        <div class="pow-role">Product Marketing Manager</div>
+        <div class="pow-desc">GTM strategy and positioning for Locad's logistics intelligence platform across Southeast Asia. ICP mapping, messaging architecture, and competitive framing for a high-growth logistics-tech play.</div>
+        <div class="pow-tags"><span class="tag">GTM</span><span class="tag tag-pk">Positioning</span><span class="tag">Logistics Tech</span></div>
+      </a>
+      <a class="pow-card reveal" href="https://bhanuexcalibur.github.io/Glean/" target="_blank" rel="noopener">
+        <div class="pow-co">Glean</div>
+        <div class="pow-role">Senior PMM, Solutions</div>
+        <div class="pow-desc">Messaging audit and GTM brief for Glean's Work AI platform. Enterprise buyer persona work, competitive positioning against Microsoft Copilot and Notion AI, and launch motion for the enterprise graph.</div>
+        <div class="pow-tags"><span class="tag">Messaging Audit</span><span class="tag tag-cy">AI Platform</span><span class="tag">Enterprise</span></div>
+      </a>
+      <a class="pow-card reveal" href="https://bhanuexcalibur.github.io/Coupa/" target="_blank" rel="noopener">
+        <div class="pow-co">Coupa</div>
+        <div class="pow-role">Product Marketing Manager</div>
+        <div class="pow-desc">Positioning and launch strategy for Coupa's AI-driven spend management platform. Category framing, persona mapping for CFO and CPO, and a competitive grid against SAP Ariba and Ivalua.</div>
+        <div class="pow-tags"><span class="tag">Category Framing</span><span class="tag tag-vi">Enterprise SaaS</span><span class="tag">Fintech</span></div>
+      </a>
+      <a class="pow-card reveal" href="https://bhanuexcalibur.github.io/Razorpay/" target="_blank" rel="noopener">
+        <div class="pow-co">Razorpay</div>
+        <div class="pow-role">Product Marketing Manager</div>
+        <div class="pow-desc">Full-stack PMM brief for Razorpay's business banking and payments infrastructure. Messaging for developer and finance buyer personas, competitive analysis vs. PayU and Cashfree, and GTM for new product launches.</div>
+        <div class="pow-tags"><span class="tag">Payments</span><span class="tag tag-pk">Developer GTM</span><span class="tag">Fintech</span></div>
+      </a>
+      <a class="pow-card reveal" href="https://bhanuexcalibur.github.io/Canonical/" target="_blank" rel="noopener">
+        <div class="pow-co">Canonical</div>
+        <div class="pow-role">PMM, IoT and Embedded</div>
+        <div class="pow-desc">Positioning and messaging work for Canonical's Ubuntu Core and IoT platform. Technical PMM brief targeting device manufacturers and embedded systems teams. Category framing for open-source enterprise infrastructure.</div>
+        <div class="pow-tags"><span class="tag">Technical PMM</span><span class="tag tag-cy">Open Source</span><span class="tag">Infrastructure</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-links">
+    <a class="fl" href="https://linkedin.com/in/bhanuexcalibur" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <a class="fl" href="https://drive.google.com/file/d/1lyjH9HGfm84n3CpNUuJmgkoqRdv8y8TX/view?usp=sharing" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
+      Resume
+    </a>
+    <a class="fl" href="https://bhanuexcalibur.github.io" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+      GitHub
+    </a>
+  </div>
+  <div class="foot-line">Bhanu Kumar (Excalibur) · bhanukumar0902@gmail.com · <a href="https://bhanuexcalibur.github.io">bhanuexcalibur.github.io</a></div>
+</footer>
+
+<script>
+// Reading progress
+const rbar = document.getElementById('rbar');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  rbar.style.width = pct + '%';
+});
+
+// Mobile nav
+const mobBtn = document.getElementById('mobBtn');
+const mobMenu = document.getElementById('mobMenu');
+mobBtn.addEventListener('click', () => mobMenu.classList.toggle('open'));
+mobMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobMenu.classList.remove('open')));
+
+// Phase accordion
+function togglePhase(header) {
+  const card = header.parentElement;
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.phase-card.open').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) card.classList.add('open');
+}
+
+// Persona tabs
+function switchPersona(id) {
+  document.querySelectorAll('.ptab').forEach((t,i) => {
+    t.classList.toggle('active', ['cmo','digital','commerce'][i] === id);
+  });
+  document.querySelectorAll('.persona-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('p-' + id).classList.add('active');
+}
+
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ---- BEFORE/AFTER DRAG SLIDER ----
+(function(){
+  const screen  = document.getElementById('phoneScreen');
+  const after   = document.getElementById('psAfter');
+  const handle  = document.getElementById('psHandle');
+  const label   = document.getElementById('pbLabel');
+  const pct     = document.getElementById('pbPct');
+  if(!screen) return;
+
+  let dragging = false;
+  let pctVal = 50;
+
+  function setPos(p){
+    pctVal = Math.max(2, Math.min(98, p));
+    // one DOM write batch per frame via rAF
+    requestAnimationFrame(()=>{
+      handle.style.left = pctVal + '%';
+      after.style.clipPath = 'inset(0 0 0 ' + pctVal + '%)';
+      pct.textContent = Math.round(100 - pctVal) + '%';
+      if(pctVal < 30){
+        label.textContent = 'Fully activated'; label.classList.add('active');
+        pct.classList.add('active');
+      } else if(pctVal > 70){
+        label.textContent = 'Without Flam'; label.classList.remove('active');
+        pct.classList.remove('active');
+      } else {
+        label.textContent = 'Drag to compare'; label.classList.remove('active');
+        pct.classList.remove('active');
+      }
+    });
+  }
+
+  function getX(e){ return e.touches ? e.touches[0].clientX : e.clientX; }
+
+  screen.addEventListener('mousedown',  e=>{ dragging=true; move(e); });
+  screen.addEventListener('touchstart', e=>{ dragging=true; move(e); },{passive:true});
+  window.addEventListener('mousemove',  e=>{ if(dragging) move(e); });
+  window.addEventListener('touchmove',  e=>{ if(dragging) move(e); },{passive:true});
+  window.addEventListener('mouseup',    ()=>dragging=false);
+  window.addEventListener('touchend',   ()=>dragging=false);
+
+  function move(e){
+    const r = screen.getBoundingClientRect();
+    const x = getX(e) - r.left;
+    setPos((x / r.width) * 100);
+  }
+
+  // start at 50%
+  setPos(50);
+})();
+</script>
+</body>
+</html>
